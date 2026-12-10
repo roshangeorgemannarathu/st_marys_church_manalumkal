@@ -274,7 +274,7 @@
 
             z-index: 1000;
 
-            background: rgba(255, 255, 255, 0.90);
+            background: linear-gradient(90deg, #FFD700, #800000);
 
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
@@ -286,7 +286,7 @@
 
         .main-navbar.scrolled {
             box-shadow: var(--shadow-sm);
-            background: rgba(255, 255, 255, 0.97);
+            background: linear-gradient(90deg, #FFD700, #800000);
         }
 
         .navbar {
@@ -300,8 +300,8 @@
         }
 
         .brand-symbol {
-            width: 46px;
-            height: 46px;
+            width: 60px;
+            height: 60px;
 
             border-radius: 50%;
 
@@ -352,7 +352,7 @@
 
             padding: 10px 14px !important;
 
-            color: #444;
+            color: #59452D;
             font-size: 13px;
             font-weight: 600;
 
@@ -10156,6 +10156,212 @@ video {
     }
 }
 
+
+
+/* =========================================================
+   UPDATED PREMIUM CHURCH NAVBAR
+   Ivory + deep brown + antique gold + burgundy
+========================================================= */
+.main-navbar {
+    background: rgba(252, 251, 248, 0.97) !important;
+    border-bottom: 1px solid rgba(141, 101, 48, 0.20);
+    box-shadow: 0 6px 24px rgba(54, 39, 20, 0.07);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.main-navbar.scrolled {
+    background: rgba(252, 251, 248, 0.99) !important;
+    box-shadow: 0 8px 28px rgba(54, 39, 20, 0.11);
+}
+
+.main-navbar .navbar {
+    min-height: 94px;
+    padding: 17px 0;
+}
+
+.main-navbar .brand {
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.main-navbar .brand-symbol {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    border: 3px solid #B88A44;
+    box-shadow: 0 5px 18px rgba(141, 99, 45, 0.20);
+}
+
+.main-navbar .brand-name {
+    color: #4B3522;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.08;
+}
+
+.main-navbar .navbar-nav {
+    align-items: center;
+    gap: 7px;
+}
+
+.main-navbar .navbar-nav .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 15px !important;
+    border-radius: 9px;
+    color: #513B28 !important;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+    transition: color .25s ease, background .25s ease, transform .25s ease;
+}
+
+.main-navbar .navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    width: 0;
+    height: 2px;
+    border-radius: 5px;
+    background: #B88A44;
+    transform: translateX(-50%);
+    transition: width .25s ease;
+}
+
+.main-navbar .navbar-nav .nav-link:hover {
+    color: #936A32 !important;
+    background: #F3EBDD;
+}
+
+.main-navbar .navbar-nav .nav-link.active {
+    color: #651D32 !important;
+    background: #F4EAE5;
+    font-weight: 800;
+}
+
+.main-navbar .navbar-nav .nav-link:hover::after,
+.main-navbar .navbar-nav .nav-link.active::after {
+    width: 26px;
+}
+
+.main-navbar .navbar-nav .nav-link.nav-cta {
+    min-height: 48px;
+    margin-left: 5px;
+    padding: 12px 23px !important;
+    border: 1px solid #8D632D;
+    border-radius: 50px;
+    color: #FFFFFF !important;
+    background: linear-gradient(135deg, #6B2638 0%, #8D632D 100%);
+    box-shadow: 0 7px 18px rgba(101, 29, 50, 0.17);
+}
+
+.main-navbar .navbar-nav .nav-link.nav-cta:hover {
+    color: #FFFFFF !important;
+    background: linear-gradient(135deg, #551A2B 0%, #765020 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 23px rgba(101, 29, 50, 0.23);
+}
+
+.main-navbar .navbar-nav .nav-link.nav-cta::after {
+    display: none !important;
+}
+
+.main-navbar .navbar-toggler {
+    padding: 7px 10px;
+    border: 1px solid rgba(141, 99, 45, 0.35) !important;
+    border-radius: 10px;
+    color: #651D32;
+    background: #F4EAE5;
+}
+
+.main-navbar .navbar-toggler i {
+    color: #651D32;
+}
+
+@media (max-width: 991.98px) {
+    .main-navbar .navbar {
+        min-height: 82px;
+        padding: 12px 0;
+    }
+
+    .main-navbar .navbar-collapse {
+        margin-top: 13px;
+        padding: 12px 15px 16px;
+        border: 1px solid rgba(141, 99, 45, 0.18);
+        border-radius: 16px;
+        background: #FCFBF8;
+        box-shadow: 0 12px 30px rgba(54, 39, 20, 0.12);
+    }
+
+    .main-navbar .navbar-nav {
+        align-items: stretch;
+        gap: 3px;
+    }
+
+    .main-navbar .navbar-nav .nav-link {
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        min-height: 47px;
+        padding: 12px 15px !important;
+        font-size: 15px;
+    }
+
+    .main-navbar .navbar-nav .nav-link::after {
+        left: 15px;
+        bottom: 5px;
+        transform: none;
+    }
+
+    .main-navbar .navbar-nav .nav-link.nav-cta {
+        display: inline-flex;
+        width: auto;
+        margin: 8px 0 0;
+        padding: 12px 23px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .main-navbar .navbar {
+        min-height: 72px;
+        padding: 10px 0;
+    }
+
+    .main-navbar .brand {
+        gap: 10px;
+        max-width: calc(100% - 55px);
+    }
+
+    .main-navbar .brand-symbol {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+    }
+
+    .main-navbar .brand-name {
+        font-size: clamp(17px, 4.7vw, 21px);
+        line-height: 1.12;
+    }
+
+    .main-navbar .navbar-toggler {
+        padding: 5px 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-navbar,
+    .main-navbar * {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
 </style>
 </head>
 
@@ -10206,9 +10412,7 @@ video {
                             St. Mary's Church Manalumkal
                         </div>
 
-                        <span class="brand-subtitle">
-                            By SMYM Manalumkal
-                        </span>
+             
 
                     </div>
 
