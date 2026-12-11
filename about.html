@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
 <style>
@@ -2323,38 +2325,611 @@ footer li{margin:7px 0;color:#aaa196;font-size:13px}
     }
 
 }
+
+
+
+/* Header base structure copied from the supplied reference page */
+.main-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: linear-gradient(90deg, #FFD700, #800000);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    transition: all 0.4s cubic-bezier(.22, .61, .36, 1);
+}
+.main-navbar.scrolled { box-shadow: 0 8px 28px rgba(54, 39, 20, 0.11); }
+.main-navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+.main-navbar .brand-symbol {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 2px solid #B88A44;
+    box-shadow: 0 5px 18px rgba(184, 138, 68, 0.25);
+}
+.main-navbar .brand-symbol img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+.main-navbar .brand-text { line-height: 1; }
+.main-navbar .brand-name {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #242424;
+    line-height: 1.08;
+}
+.main-navbar .navbar { padding: 17px 0; }
+.main-navbar .navbar-nav { gap: 5px; }
+.main-navbar .navbar-nav .nav-link {
+    position: relative;
+    padding: 10px 14px !important;
+    color: #59452D;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all .3s ease;
+}
+.main-navbar .navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 50%;
+    bottom: 2px;
+    background: #B88A44;
+    transition: all .3s ease;
+    transform: translateX(-50%);
+}
+.main-navbar .navbar-toggler {
+    padding: 7px 10px;
+    border: 1px solid rgba(141, 99, 45, .35) !important;
+    border-radius: 10px;
+    color: #651D32;
+    background: #F4EAE5;
+}
+.main-navbar .navbar-toggler i { color: #651D32; }
+
+
+/* =========================================================
+   UPDATED PREMIUM CHURCH NAVBAR
+   Ivory + deep brown + antique gold + burgundy
+========================================================= */
+.main-navbar {
+    background: rgba(252, 251, 248, 0.97) !important;
+    border-bottom: 1px solid rgba(141, 101, 48, 0.20);
+    box-shadow: 0 6px 24px rgba(54, 39, 20, 0.07);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.main-navbar.scrolled {
+    background: rgba(252, 251, 248, 0.99) !important;
+    box-shadow: 0 8px 28px rgba(54, 39, 20, 0.11);
+}
+
+.main-navbar .navbar {
+    padding: 17px 0;
+}
+
+.main-navbar .brand {
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.main-navbar .brand-symbol {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    border: 3px solid #B88A44;
+    box-shadow: 0 5px 18px rgba(141, 99, 45, 0.20);
+}
+
+.main-navbar .brand-name {
+    color: #4B3522;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.08;
+}
+
+.main-navbar .navbar-nav {
+    align-items: center;
+    gap: 7px;
+}
+
+.main-navbar .navbar-nav .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 15px !important;
+    border-radius: 9px;
+    color: #513B28 !important;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+    transition: color .25s ease, background .25s ease, transform .25s ease;
+}
+
+.main-navbar .navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    width: 0;
+    height: 2px;
+    border-radius: 5px;
+    background: #B88A44;
+    transform: translateX(-50%);
+    transition: width .25s ease;
+}
+
+.main-navbar .navbar-nav .nav-link:hover {
+    color: #936A32 !important;
+    background: #F3EBDD;
+}
+
+.main-navbar .navbar-nav .nav-link.active {
+    color: #651D32 !important;
+    background: #F4EAE5;
+    font-weight: 800;
+}
+
+.main-navbar .navbar-nav .nav-link:hover::after,
+.main-navbar .navbar-nav .nav-link.active::after {
+    width: 26px;
+}
+
+.main-navbar .navbar-nav .nav-link.nav-cta {
+    min-height: 48px;
+    margin-left: 5px;
+    padding: 12px 23px !important;
+    border: 1px solid #8D632D;
+    border-radius: 50px;
+    color: #FFFFFF !important;
+    background: linear-gradient(135deg, #6B2638 0%, #8D632D 100%);
+    box-shadow: 0 7px 18px rgba(101, 29, 50, 0.17);
+}
+
+.main-navbar .navbar-nav .nav-link.nav-cta:hover {
+    color: #FFFFFF !important;
+    background: linear-gradient(135deg, #551A2B 0%, #765020 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 23px rgba(101, 29, 50, 0.23);
+}
+
+.main-navbar .navbar-nav .nav-link.nav-cta::after {
+    display: none !important;
+}
+
+.main-navbar .navbar-toggler {
+    padding: 7px 10px;
+    border: 1px solid rgba(141, 99, 45, 0.35) !important;
+    border-radius: 10px;
+    color: #651D32;
+    background: #F4EAE5;
+}
+
+.main-navbar .navbar-toggler i {
+    color: #651D32;
+}
+
+/* Keep the exact same church palette on laptop, tablet and mobile */
+.main-navbar,
+.main-navbar.scrolled {
+    background: rgba(252, 251, 248, 0.98) !important;
+    color: #513B28;
+}
+
+@media (max-width: 991.98px) {
+    .main-navbar {
+        background: rgba(252, 251, 248, 0.98) !important;
+        border-bottom: 1px solid rgba(141, 101, 48, 0.20);
+    }
+
+    .main-navbar .navbar {
+        padding: 12px 0;
+    }
+
+    .main-navbar .navbar-collapse {
+        margin-top: 15px;
+        padding: 15px;
+        border: 1px solid rgba(141, 99, 45, 0.22);
+        border-radius: 18px;
+        background: #FCFBF8 !important;
+        box-shadow: 0 8px 28px rgba(54, 39, 20, 0.11);
+    }
+
+    .main-navbar .navbar-nav {
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .main-navbar .navbar-nav .nav-link {
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        min-height: 0;
+        padding: 11px 8px !important;
+        font-size: 15px;
+        color: #513B28 !important;
+        background: transparent;
+    }
+
+    .main-navbar .navbar-nav .nav-link:hover {
+        color: #936A32 !important;
+        background: #F3EBDD;
+    }
+
+    .main-navbar .navbar-nav .nav-link.active {
+        color: #651D32 !important;
+        background: #F4EAE5;
+    }
+
+    .main-navbar .navbar-nav .nav-link::after {
+        left: 15px;
+        bottom: 5px;
+        transform: none;
+    }
+
+    .main-navbar .navbar-nav .nav-link.nav-cta {
+        display: inline-flex;
+        width: auto;
+        margin: 8px 0 0;
+        padding: 12px 23px !important;
+        color: #FFFFFF !important;
+        background: linear-gradient(135deg, #6B2638 0%, #8D632D 100%);
+    }
+
+    .main-navbar .navbar-toggler {
+        color: #651D32 !important;
+        background: #F4EAE5 !important;
+        border-color: rgba(141, 99, 45, 0.35) !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .main-navbar,
+    .main-navbar.scrolled {
+        background: rgba(252, 251, 248, 0.98) !important;
+    }
+
+    .main-navbar .navbar {
+        padding: 12px 0;
+    }
+
+    .main-navbar .brand {
+        gap: 10px;
+        max-width: calc(100% - 55px);
+    }
+
+    .main-navbar .brand-symbol {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+    }
+
+    .main-navbar .brand-name {
+        color: #4B3522 !important;
+        font-size: clamp(17px, 4.7vw, 21px);
+        line-height: 1.12;
+    }
+
+    .main-navbar .navbar-toggler {
+        padding: 5px 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-navbar,
+    .main-navbar * {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+/* =========================================================
+   HEADER SPACING — MATCH THE INDEX PAGE REFERENCE IMAGE
+   Desktop: full-width alignment and generous 120px header
+   Mobile: compact brand row with a clean collapsed menu
+========================================================= */
+
+.main-navbar {
+    width: 100%;
+}
+
+.main-navbar > .container {
+    width: 100%;
+    max-width: 100% !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+.main-navbar .navbar {
+    width: 100%;
+    min-height: 120px;
+    padding: 22px 0 !important;
+    display: flex;
+    align-items: center;
+}
+
+.main-navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+}
+
+.main-navbar .brand-symbol {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    border-width: 3px;
+}
+
+.main-navbar .brand-name {
+    font-size: 29px;
+    line-height: 1.08;
+    white-space: nowrap;
+}
+
+.main-navbar .navbar-collapse {
+    align-items: center;
+}
+
+.main-navbar .navbar-nav {
+    gap: 8px;
+    margin-left: auto;
+}
+
+.main-navbar .navbar-nav .nav-link {
+    min-height: 50px;
+    padding: 12px 17px !important;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.main-navbar .navbar-nav .nav-item:last-child .nav-link {
+    min-width: 126px;
+    min-height: 56px;
+    padding: 14px 25px !important;
+    border-radius: 30px;
+}
+
+/* Large laptop / desktop spacing */
+@media (min-width: 1200px) {
+    .main-navbar > .container {
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+    }
+
+    .main-navbar .navbar {
+        min-height: 120px;
+    }
+}
+
+/* Tablet and mobile */
+@media (max-width: 991.98px) {
+    .main-navbar > .container {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+    }
+
+    .main-navbar .navbar {
+        min-height: 76px;
+        padding: 10px 0 !important;
+    }
+
+    .main-navbar .brand {
+        gap: 11px;
+        max-width: calc(100% - 58px);
+    }
+
+    .main-navbar .brand-symbol {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+    }
+
+    .main-navbar .brand-name {
+        font-size: clamp(18px, 3.2vw, 23px);
+        white-space: normal;
+        line-height: 1.12;
+    }
+
+    .main-navbar .navbar-toggler {
+        flex: 0 0 auto;
+        margin-left: 10px;
+    }
+
+    .main-navbar .navbar-collapse {
+        margin-top: 12px;
+        padding: 12px 14px;
+    }
+
+    .main-navbar .navbar-nav {
+        width: 100%;
+        gap: 2px;
+        margin-left: 0;
+    }
+
+    .main-navbar .navbar-nav .nav-link {
+        width: 100%;
+        min-height: 44px;
+        justify-content: flex-start;
+        padding: 10px 12px !important;
+        font-size: 15px;
+    }
+
+    .main-navbar .navbar-nav .nav-item:last-child .nav-link {
+        width: fit-content;
+        min-width: 116px;
+        min-height: 46px;
+        margin-top: 8px;
+        justify-content: center;
+        padding: 11px 22px !important;
+    }
+}
+
+/* Small phones */
+@media (max-width: 575.98px) {
+    .main-navbar > .container {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .main-navbar .navbar {
+        min-height: 70px;
+        padding: 9px 0 !important;
+    }
+
+    .main-navbar .brand {
+        gap: 9px;
+        max-width: calc(100% - 52px);
+    }
+
+    .main-navbar .brand-symbol {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+    }
+
+    .main-navbar .brand-name {
+        font-size: clamp(16px, 4.6vw, 19px);
+    }
+
+    .main-navbar .navbar-toggler {
+        padding: 4px 7px;
+    }
+
+    .main-navbar .navbar-collapse {
+        margin-top: 10px;
+        padding: 10px 12px;
+    }
+}
+
 </style>
 </head>
 
 <body>
 <div class="progress" id="progress"></div>
 
-<header class="site-header" id="header">
-    <nav class="nav">
-        <a class="brand" href="index.html" aria-label="St. Mary's Church Manalumkal">
-            <span class="brand-mark"><i class="bi bi-cross"></i></span>
-            <span class="brand-text">
-                <strong>St. Mary's Church Manalumkal</strong>
-                 <span class="brand-subtitle">
-                            By SMYM Manalumkal
-                        </span>
-            </span>
-        </a>
+<header class="main-navbar" id="mainNavbar">
 
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
-            <i class="bi bi-list"></i>
-        </button>
+        <div class="container">
 
-        <div class="nav-links" id="navLinks">
-            <a href="home.html">Home</a>
-            <a href="about.html" class="active">About</a>
-            <a href="mass_timing.html">Mass Times</a>
-            <a href="ministries.html">Ministries</a>
-            <a href="media.html">Gallery</a>
-            <a href="parish_announcements.html">Events</a>
+            <nav class="navbar navbar-expand-lg">
+
+                <a href="index.html" class="brand">
+
+                    <div class="brand-symbol">
+                        <img
+                            src="img/Church/st_mays_church1.jpg"
+                            alt="St. Mary's Church"
+                        >
+                    </div>
+
+                    <div class="brand-text">
+
+                        <div class="brand-name">
+                            St. Mary's Church Manalumkal
+                        </div>
+
+             
+
+                    </div>
+
+                </a>
+
+
+                <button
+                    class="navbar-toggler border-0 shadow-none"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainMenu"
+                    aria-label="Toggle navigation"
+                >
+                    <i class="bi bi-list fs-2"></i>
+                </button>
+
+
+                <div
+                    class="collapse navbar-collapse"
+                    id="mainMenu"
+                >
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="about.html">
+                                About
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="mass_timing.html">
+                                Mass Times
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="ministries.html">
+                                Ministries
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="media.html">
+                                Media
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="parish_announcements.html">
+                                Events
+                            </a>
+                        </li>
+
+                        <li class="nav-item ms-lg-2">
+                            <a class="nav-link nav-cta" href="index.html#contact">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </nav>
+
         </div>
-    </nav>
-</header>
+
+    </header>
 
 <main>
     <!-- HERO -->
@@ -3464,11 +4039,11 @@ footer li{margin:7px 0;color:#aaa196;font-size:13px}
     </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
 <script>
-const header = document.getElementById("header");
+const header = document.getElementById("mainNavbar");
 const progress = document.getElementById("progress");
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
 
 function onScroll(){
     header.classList.toggle("scrolled", window.scrollY > 25);
@@ -3479,17 +4054,12 @@ function onScroll(){
 window.addEventListener("scroll", onScroll, {passive:true});
 onScroll();
 
-menuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-    menuBtn.innerHTML = navLinks.classList.contains("open")
-        ? '<i class="bi bi-x-lg"></i>'
-        : '<i class="bi bi-list"></i>';
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
+document.querySelectorAll("#mainMenu .nav-link").forEach(link => {
     link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+        const menu = document.getElementById("mainMenu");
+        if (window.innerWidth < 992 && menu.classList.contains("show")) {
+            bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
     });
 });
 
